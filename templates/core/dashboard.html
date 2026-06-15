@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block nav_dash %}active{% endblock %}
+{% block content %}
+<div class="page-title">📊 RetailIQ Dashboard</div>
+<div class="page-sub">Retail Sales Analytics — 1,500+ Transactions · 8 Countries · 2023</div>
+
+<div class="cards">
+  <div class="card purple">
+    <div class="label">Total Revenue</div>
+    <div class="value">{{total_revenue}}</div>
+    <div class="sub">All transactions 2023</div>
+  </div>
+  <div class="card pink">
+    <div class="label">Transactions</div>
+    <div class="value">{{total_txns}}</div>
+    <div class="sub">Across 8 countries</div>
+  </div>
+  <div class="card green">
+    <div class="label">Avg Order Value</div>
+    <div class="value">{{avg_order}}</div>
+    <div class="sub">Per transaction</div>
+  </div>
+  <div class="card orange">
+    <div class="label">Top Product</div>
+    <div class="value" style="font-size:1rem;margin-top:10px;">{{top_item}}</div>
+    <div class="sub">By total revenue</div>
+  </div>
+</div>
+
+<div class="section">
+  <h3><span>TREND</span>Monthly Revenue</h3>
+  <div class="chart-img">{{trend_chart|safe}}</div>
+</div>
+
+<div class="charts-row">
+  <div class="section">
+    <h3><span>GEO</span>Country Distribution</h3>
+    <div class="chart-img">{{country_chart|safe}}</div>
+  </div>
+  <div class="section">
+    <h3><span>TOP</span>Top 5 Products</h3>
+    <div class="chart-img">{{top5_chart|safe}}</div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+{% block title %}Phase 2{% endblock %}
+{% block nav_p2 %}active{% endblock %}
+{% block content %}
+<div class="page-title">🧹 Phase 2: Data Cleaning <span class="phase-tag">PHASE 2</span></div>
+<div class="page-sub">IQR outlier detection, null audit, and derived field creation</div>
+
+<div class="cards">
+  <div class="card purple"><div class="label">Total Rows</div><div class="value">{{stats.rows}}</div></div>
+  <div class="card green"><div class="label">Null Values</div><div class="value">{{stats.nulls}}</div><div class="sub">Across all columns</div></div>
+  <div class="card pink"><div class="label">Outliers Found</div><div class="value">{{stats.outlier_count}}</div><div class="sub">IQR method</div></div>
+  <div class="card orange"><div class="label">Valid Cost Range</div><div class="value" style="font-size:1rem;margin-top:8px;">${{stats.low_bound}} – ${{stats.high_bound}}</div><div class="sub">Lower – Upper fence</div></div>
+</div>
+
+<div class="charts-row">
+  <div class="section">
+    <h3><span>OUTLIERS</span>Cost Per Item — IQR Boxplot</h3>
+    <div class="chart-img">{{box_chart|safe}}</div>
+  </div>
+  <div class="section">
+    <h3><span>DISTRIBUTION</span>Cost Per Item Distribution</h3>
+    <div class="chart-img">{{hist_chart|safe}}</div>
+  </div>
+</div>
+
+<div class="section">
+  <h3><span>CLEANED</span>Cleaned Data Preview (First 10 Rows)</h3>
+  <table>
+    <tr><th>TXN ID</th><th>Product</th><th>Qty</th><th>Cost/Item</th><th>Total Value</th><th>Month</th><th>Country</th></tr>
+    {% for row in preview %}
+    <tr>
+      <td><span class="badge badge-purple">#{{row.transaction_id}}</span></td>
+      <td>{{row.item_description}}</td>
+      <td>{{row.number_of_items_purchased}}</td>
+      <td>${{row.cost_per_item|floatformat:2}}</td>
+      <td><strong>${{row.total_sales_value|floatformat:2}}</strong></td>
+      <td>{{row.month}}</td>
+      <td><span class="badge badge-green">{{row.country}}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

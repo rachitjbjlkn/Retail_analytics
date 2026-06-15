@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% block title %}Phase 1{% endblock %}
+{% block nav_p1 %}active{% endblock %}
+{% block content %}
+<div class="page-title">📥 Phase 1: Data Collection <span class="phase-tag">PHASE 1</span></div>
+<div class="page-sub">{{date_min}} – {{date_max}} · {{total}} transactions · {{items|length}} products · {{countries|length}} countries</div>
+
+<div class="cards">
+  <div class="card purple"><div class="label">Total Records</div><div class="value">{{total}}</div><div class="sub">Loaded into SQLite</div></div>
+  <div class="card green"><div class="label">Countries</div><div class="value">{{countries|length}}</div><div class="sub">Distinct</div></div>
+  <div class="card pink"><div class="label">Products</div><div class="value">{{items|length}}</div><div class="sub">Distinct items</div></div>
+  <div class="card orange"><div class="label">Date Range</div><div class="value" style="font-size:.9rem;margin-top:8px;">{{date_min}} – {{date_max}}</div><div class="sub">Transaction period</div></div>
+</div>
+
+<div class="section">
+  <h3><span>GEO</span>Transactions by Country</h3>
+  <div class="chart-img">{{country_chart|safe}}</div>
+</div>
+
+<div class="section">
+  <h3><span>PREVIEW</span>Latest 20 Transactions</h3>
+  <table>
+    <tr><th>TXN ID</th><th>Time</th><th>Product</th><th>Qty</th><th>Unit Cost</th><th>Country</th></tr>
+    {% for t in recent %}
+    <tr>
+      <td><span class="badge badge-purple">#{{t.transaction_id}}</span></td>
+      <td>{{t.transaction_time|date:"d M Y H:i"}}</td>
+      <td>{{t.item_description}}</td>
+      <td>{{t.number_of_items_purchased}}</td>
+      <td>${{t.cost_per_item|floatformat:2}}</td>
+      <td><span class="badge badge-green">{{t.country}}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

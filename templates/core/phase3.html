@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block title %}Phase 3{% endblock %}
+{% block nav_p3 %}active{% endblock %}
+{% block content %}
+<div class="page-title">🔍 Phase 3: Data Analysis <span class="phase-tag">PHASE 3</span></div>
+<div class="page-sub">EDA, time-series, heatmap, and hourly patterns using Plotly</div>
+
+<div class="section">
+  <h3><span>EDA</span>Top Products by Revenue</h3>
+  <div class="chart-img">{{chart1|safe}}</div>
+</div>
+
+<div class="section">
+  <h3><span>TIME SERIES</span>Monthly Revenue by Country — Top 4</h3>
+  <div class="chart-img">{{chart2|safe}}</div>
+</div>
+
+<div class="section">
+  <h3><span>HEATMAP</span>Sales Pattern — Top Items × Hour of Day</h3>
+  <div class="chart-img">{{chart3|safe}}</div>
+</div>
+
+<div class="section">
+  <h3><span>HOURLY</span>Transactions by Hour of Day</h3>
+  <div class="chart-img">{{chart4|safe}}</div>
+</div>
+{% endblock %}

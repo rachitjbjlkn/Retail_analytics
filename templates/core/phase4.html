@@ -1,0 +1,50 @@
+{% extends 'core/base.html' %}
+{% block title %}Phase 4{% endblock %}
+{% block nav_p4 %}active{% endblock %}
+{% block content %}
+<div class="page-title">📄 Phase 4: Reporting <span class="phase-tag">PHASE 4</span></div>
+<div class="page-sub">Product profitability analysis, weekly patterns, and country summary</div>
+
+<div class="section">
+  <h3><span>PROFIT</span>Product Profitability: Avg Cost vs Total Revenue</h3>
+  <div class="chart-img">{{scatter_chart|safe}}</div>
+</div>
+
+<div class="charts-row">
+  <div class="section">
+    <h3><span>WEEKLY</span>Transactions by Day of Week</h3>
+    <div class="chart-img">{{dow_chart|safe}}</div>
+  </div>
+  <div class="section">
+    <h3><span>COUNTRY</span>Country Summary</h3>
+    <table>
+      <tr><th>Country</th><th>Transactions</th><th>Avg Order</th><th>Total Revenue</th></tr>
+      {% for row in country_summary %}
+      <tr>
+        <td><span class="badge badge-green">{{row.country}}</span></td>
+        <td>{{row.transactions}}</td>
+        <td>${{row.avg_order|floatformat:2}}</td>
+        <td><strong>${{row.total_revenue|floatformat:2}}</strong></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <h3><span>PRODUCT</span>Product Report</h3>
+  <table>
+    <tr><th>Product</th><th>Transactions</th><th>Total Qty</th><th>Avg Cost</th><th>Avg Revenue</th><th>Total Revenue</th></tr>
+    {% for row in product_report %}
+    <tr>
+      <td>{{row.item_description}}</td>
+      <td>{{row.transactions}}</td>
+      <td>{{row.total_qty}}</td>
+      <td>${{row.avg_cost|floatformat:2}}</td>
+      <td>${{row.avg_revenue|floatformat:2}}</td>
+      <td><strong style="color:#6C63FF">${{row.total_revenue|floatformat:2}}</strong></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
